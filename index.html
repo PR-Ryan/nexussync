@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexusSync: High-Quality Mask-Free Lip Synchronization in the Wild</title>
+  <meta name="description" content="NexusSync is a mask-free, end-to-end video diffusion framework for lip synchronization trained via audio-agnostic text-guided perturbations of real videos.">
+  <link rel="canonical" href="https://pr-ryan.github.io/nexussync/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NexusSync: High-Quality Mask-Free Lip Synchronization in the Wild">
+  <meta property="og:description" content="Mask-free, end-to-end video diffusion for lip synchronization in the wild via audio-agnostic text-guided perturbations.">
+  <meta property="og:url" content="https://pr-ryan.github.io/nexussync/">
+  <meta property="og:image" content="https://pr-ryan.github.io/nexussync/assets/images/teaser.webp">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="NexusSync Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">NexusSync</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#demo">Teaser Video</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker">
+          <span class="pill">Preprint</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          <span>Mask-Free Lip Synchronization &middot; End-to-End Video Diffusion</span>
+        </div>
+
+        <h1 class="paper-title">NexusSync: High-Quality Mask-Free Lip Synchronization in the Wild</h1>
+
+        <div class="author-block" aria-label="Authors and affiliations">
+          <p class="author-list">
+            <a class="author-name author-link" href="https://pr-ryan.github.io/" target="_blank" rel="noopener">Penghui Ruan</a>
+            <span class="author-name">Daniel Tompkins</span>
+            <span class="author-name">Ganesh Subramanian Iyer</span>
+            <span class="author-name">Yuelong Li</span>
+            <span class="author-name">Florian Schiffers</span>
+            <span class="author-name">Zhu Liu</span>
+            <span class="author-name">Sunil Hadap</span>
+            <span class="author-name">Vimal Bhat</span>
+          </p>
+          <p class="affiliations">
+            Amazon Prime Video
+          </p>
+        </div>
+
+        <!-- Action links -->
+        <div class="action-bar" role="group" aria-label="Paper links">
+          <a class="btn btn-primary" href="./assets/NexusSync_arXiv.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 15.5L15.5 4.5M8 4.5h7.5V12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>arXiv (PDF)</span>
+          </a>
+          <a class="btn" href="#comparisons">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.75" y="4.25" width="14.5" height="11.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 7.5L13 10l-4.5 2.5V7.5Z" fill="currentColor"/></svg>
+            <span>Video Comparisons</span>
+          </a>
+        </div>
+
+        <!-- Teaser Video: Full Unedited Long-Form & Multilingual Film Demo -->
+        <article class="demo-card teaser-video-card" id="demo">
+          <div class="demo-card-head">
+            <div>
+              <span class="demo-tag">Teaser Video &middot; 3&thinsp;min 55&thinsp;s &middot; Full 1080p</span>
+              <h2>Narrated Overview &amp; Multilingual Long-Video Film Dubbing</h2>
+            </div>
+            <div class="movie-speed-bar" role="group" aria-label="Movie playback speed">
+              <span class="movie-speed-label">Speed</span>
+              <button class="chip-btn chip-light" data-movie-speed="0.5">0.5&times;</button>
+              <button class="chip-btn chip-light" data-movie-speed="0.75">0.75&times;</button>
+              <button class="chip-btn chip-light is-active" data-movie-speed="1">1&times;</button>
+            </div>
+          </div>
+
+          <div class="video-shell">
+            <video id="vid-movie" controls playsinline preload="metadata" src="./assets/videos/movie_long_video_demo.mp4"></video>
+          </div>
+
+          <div class="movie-chapters" aria-label="Jump to chapters in the teaser video">
+            <div class="chapter-group">
+              <span class="chapter-group-label">Sections</span>
+              <div class="chapter-chips">
+                <button class="chip-btn chip-light is-active" data-seek="vid-movie" data-time="0.00">Part 1 &middot; Narrated Overview (0:00)</button>
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="95.62">Part 2 &middot; Long-Video Demo (1:36)</button>
+              </div>
+            </div>
+            <div class="chapter-group">
+              <span class="chapter-group-label">Scene 1</span>
+              <div class="chapter-chips">
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="97.51">Original (1:38)</button>
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="110.69">French &middot; fr-FR (1:51)</button>
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="124.77">Spanish &middot; es-ES (2:05)</button>
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="138.85">Japanese &middot; ja-JP (2:19)</button>
+              </div>
+            </div>
+            <div class="chapter-group">
+              <span class="chapter-group-label">Scene 2</span>
+              <div class="chapter-chips">
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="152.93">Original (2:33)</button>
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="173.45">Turkish &middot; tr-TR (2:53)</button>
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="193.80">German &middot; de-DE (3:14)</button>
+                <button class="chip-btn chip-light" data-seek="vid-movie" data-time="214.16">French &middot; fr-FR (3:34)</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="teaser-protocol-note">
+            <strong>Full unedited demonstration:</strong> Conditioning on wav2vec 2.0 speech representations without language-specific phonemes or mouth masks generalizes qualitatively to unseen languages across extended film scenes. Each segment plays unedited without visual retouching; an external label bar marks original vs. edited clips (separate from HDTF/VoxCeleb2 benchmarks).
+          </p>
+        </article>
+
+        <!-- Key Numbers Strip -->
+        <div class="stat-strip stat-strip-below-video" aria-label="Headline benchmark numbers">
+          <div class="stat-card">
+            <div class="stat-label">HDTF FVD &darr;</div>
+            <div class="stat-value">70.19</div>
+            <div class="stat-note">&minus;21.4% vs. best baseline (89.27)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">VoxCeleb2 FVD &darr;</div>
+            <div class="stat-value">29.91</div>
+            <div class="stat-note">&minus;47.1% vs. best baseline (56.57)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">SyncNet Conf. &uarr;</div>
+            <div class="stat-value">7.78 / 7.82</div>
+            <div class="stat-note">HDTF / VoxCeleb2 (1,000 clips each)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Inference Mask</div>
+            <div class="stat-value">None</div>
+            <div class="stat-note">18B total (7B trainable) &middot; 40 steps</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract -->
+    <section class="section" id="abstract">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>Abstract</h2>
+        </div>
+        <div class="prose abstract-prose">
+          <p>
+            Lip synchronization aligns video lip movements with new audio while preserving visual elements like background, expressions, head pose, and dynamics. Unlike talking-head synthesis, lip synchronization is a constrained video-audio-to-video task, challenged by the absence of paired training data differing only in the lip region. Existing methods create pseudo-paired data via explicit masking and adopt an audio-driven inpainting paradigm, but suffer from robustness issues due to mask imperfections, leading to artifacts, expression leakage, and failures in occlusion cases.
+          </p>
+          <p>
+            We present <strong>NexusSync</strong>, a mask-free, end-to-end diffusion framework that implicitly localizes the mouth and synchronizes it with audio. To overcome data scarcity without relying on masks, we introduce an audio-agnostic training strategy: we synthetically disrupt the lip region of ground-truth videos with random, audio-agnostic modifications using text-guided video editing, and task the model to reconstruct the authentic original videos conditioned on their original audio. To bridge the synthetic&ndash;real distributional gap, we incorporate sparse endpoint reference frames from ground-truth videos, providing authentic visual cues while limiting lip information leakage. Additionally, we leverage DINO-v3 features to enhance robust mouth localization. NexusSync achieves state-of-the-art performance on the VoxCeleb2 and HDTF benchmarks, outperforming prior methods in synchronization quality and visual fidelity.
+          </p>
+        </div>
+      </div>
+      <div class="container">
+        <!-- Teaser Figure -->
+        <figure class="figure-frame teaser-frame abstract-teaser-fig">
+          <img
+            src="./assets/images/teaser.webp"
+            alt="NexusSync teaser showing audio-agnostic text-guided perturbation training principle and four-language lip synchronization examples with mouth crops 0.16 seconds apart."
+            width="2100"
+            height="792"
+            loading="lazy"
+            data-zoomable
+          >
+          <figcaption>
+            <strong>One editor, multiple languages.</strong> Text-guided editing perturbs real video <em>X</em> into <em>X&prime;</em> without audio conditioning. NexusSync learns to recover <em>X</em> from <em>X&prime;</em> and the original audio <em>A</em>; inference uses a real source and new speech without any mouth mask. Above: four-language examples, with mouth crops 0.16&thinsp;s apart and word-level pronunciation guides. <span class="zoom-hint">Click image to inspect full resolution.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Dark Screening Room: Video Comparisons -->
+    <section class="section theater-section" id="comparisons">
+      <div class="container">
+        <div class="section-head theater-head">
+          <div>
+            <span class="section-num">02</span>
+            <h2>Qualitative Video Comparisons</h2>
+          </div>
+          <p class="section-lead">
+            Shared source timeline and driving audio across NexusSync (27K-step checkpoint) and seven baselines: Wav2Lip, VideoReTalking, Diff2Lip, MuseTalk, IP-LAP, TalkLip, and LatentSync (v1.6). Every method is decoded to a common 224&times;224 input and enlarged uniformly without post-restoration.
+          </p>
+        </div>
+
+        <!-- Theater Mode Tabs -->
+        <div class="theater-card">
+          <div class="theater-toolbar">
+            <div class="segmented" role="tablist" aria-label="Comparison view mode">
+              <button class="seg-btn is-active" role="tab" aria-selected="true" data-theater-tab="selected">
+                Selected 8-Case Reel (52&thinsp;s)
+              </button>
+              <button class="seg-btn" role="tab" aria-selected="false" data-theater-tab="all20">
+                All 20 HDTF Cases
+              </button>
+            </div>
+            <div class="speed-group" aria-label="Playback speed">
+              <span class="speed-label">Speed</span>
+              <button class="chip-btn" data-speed="0.5">0.5&times;</button>
+              <button class="chip-btn" data-speed="0.75">0.75&times;</button>
+              <button class="chip-btn is-active" data-speed="1">1&times;</button>
+            </div>
+          </div>
+
+          <!-- Panel 1: Selected 8-case highlight reel -->
+          <div class="theater-panel is-active" id="panel-selected">
+            <div class="video-shell">
+              <video id="vid-selected" controls playsinline preload="metadata" src="./assets/videos/selected_comparisons.mp4"></video>
+            </div>
+            <div class="chapter-bar" aria-label="Jump to case in selected reel">
+              <span class="chapter-caption">Jump to example (each played twice with enlarged mouth crops):</span>
+              <div class="chapter-chips">
+                <button class="chip-btn" data-seek="vid-selected" data-time="3.00">Case 01 <small>(Fig. 6)</small></button>
+                <button class="chip-btn" data-seek="vid-selected" data-time="9.16">Case 02 <small>(Fig. 6)</small></button>
+                <button class="chip-btn" data-seek="vid-selected" data-time="15.32">Case 06</button>
+                <button class="chip-btn" data-seek="vid-selected" data-time="21.48">Case 20</button>
+                <button class="chip-btn" data-seek="vid-selected" data-time="27.64">Case 13</button>
+                <button class="chip-btn" data-seek="vid-selected" data-time="33.80">Case 15</button>
+                <button class="chip-btn" data-seek="vid-selected" data-time="39.96">Case 11</button>
+                <button class="chip-btn" data-seek="vid-selected" data-time="46.12">Case 17</button>
+              </div>
+            </div>
+            <p class="theater-footnote">
+              NexusSync appears in both rows of the reel for direct side-by-side inspection against every baseline. The source tile is muted appearance context only, not target ground truth for the replacement speech.
+            </p>
+          </div>
+
+          <!-- Panel 2: Interactive 20-case explorer -->
+          <div class="theater-panel" id="panel-all20" hidden>
+            <div class="case-explorer">
+              <div class="case-player-wrap">
+                <div class="video-shell">
+                  <video id="vid-case" controls playsinline preload="metadata" src="./assets/videos/cases/case_01.mp4"></video>
+                </div>
+                <div class="case-meta-row">
+                  <strong id="case-title">HDTF Case 01</strong>
+                  <span id="case-meta">77 frames &middot; 3.08&thinsp;s @ 25 FPS &middot; All 8 methods + Source</span>
+                </div>
+              </div>
+              <div class="case-picker" aria-label="Select one of 20 HDTF comparison videos">
+                <div class="picker-title">Select HDTF Example (01&ndash;20)</div>
+                <div class="case-grid" id="case-grid"></div>
+                <p class="picker-note">
+                  15 examples share a 77-frame (3.08&thinsp;s) common valid interval; cases 04, 08, 16, 18, and 19 share a 54-frame (2.16&thinsp;s) interval due to TalkLip raw frame sampling (3:1 vs. 2:1). Missing tails are never padded or looped.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Qualitative Comparison Figure -->
+        <figure class="figure-frame figure-dark-card">
+          <img
+            src="./assets/images/quality_and_motion.webp"
+            alt="Static qualitative comparison showing full-face outputs, enlarged mouth regions, and six adjacent frames at 25 FPS across methods."
+            width="3056"
+            height="2280"
+            loading="lazy"
+            data-zoomable
+          >
+          <figcaption>
+            <strong>Visual quality and temporal detail on HDTF Cases 01 and 02.</strong> (a) Full-face outputs and identical-crop mouth regions at matched timestamps. (b) Six adjacent frames at 25 FPS exposing local lip contours, tooth boundaries, and temporal continuity around &ldquo;unraveling&rdquo; and &ldquo;actions.&rdquo; <span class="zoom-hint">Click to zoom.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section class="section" id="method">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>Method Overview</h2>
+          <p class="section-lead">
+            Instead of erasing the mouth at inference time or synthesizing audio-matched companion videos, NexusSync turns lip synchronization into selective reconstruction from audio-agnostic perturbations.
+          </p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <div class="pillar-index">I</div>
+            <h3>Audio-Agnostic Companion Synthesis</h3>
+            <p>
+              An off-the-shelf text-guided video editor (VACE-14B, generic speaking prompt, no audio) perturbs mouth motion in real video <em>X</em> to produce <em>X&prime;</em>. NexusSync reconstructs the authentic target <em>X</em> from (<em>X&prime;</em>, <em>A</em>). Masks exist solely during offline data creation&mdash;never at inference.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-index">II</div>
+            <h3>Sparse Authentic Endpoint References</h3>
+            <p>
+              To bridge synthetic&ndash;real appearance gaps without leaking the source clip&rsquo;s continuous articulation, NexusSync concatenates only the authentic first and last frames along the temporal axis as appearance anchors, trading dense visual copying for sharper audio control.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-index">III</div>
+            <h3>DINO-v3 Semantic Mouth Localization</h3>
+            <p>
+              Self-supervised DINO-v3 spatial features are fused alongside VAE latents in a trainable control branch paired with a frozen Wan2.1-14B main backbone (7B trainable of 18B total), helping cross-attention concentrate on the mouth region without explicit masks or landmarks.
+            </p>
+          </article>
+        </div>
+
+        <figure class="figure-frame">
+          <img
+            src="./assets/images/framework.webp"
+            alt="NexusSync two-branch DiT architecture with VAE, DINO-v3 semantic features, authentic endpoint references, and windowed audio-video cross-attention."
+            width="4740"
+            height="2320"
+            loading="lazy"
+            data-zoomable
+          >
+          <figcaption>
+            <strong>NexusSync architecture.</strong> VAE and DINO-v3 encode the complete source video; authentic endpoint frames supply appearance references. Windowed audio cross-attention (<em>m</em>&thinsp;=&thinsp;2, covering ~0.8&thinsp;s at 25 FPS) conditions both the frozen main DiT branch and trainable control branch. At inference, real source video replaces the synthetic companion with zero mouth masking. <span class="zoom-hint">Click to zoom.</span>
+          </figcaption>
+        </figure>
+
+        <div class="two-up-figures">
+          <figure class="figure-frame">
+            <img
+              src="./assets/images/data_compare.webp"
+              alt="Comparison of training data synthesis strategies across concurrent mask-free lip synchronization methods."
+              width="2875"
+              height="1678"
+              loading="lazy"
+              data-zoomable
+            >
+            <figcaption>
+              <strong>Synthetic pair design vs. concurrent work.</strong> Masks in the NexusSync panel belong exclusively to the offline companion generator; the supervision target is always an authentic synchronized recording.
+            </figcaption>
+          </figure>
+          <figure class="figure-frame">
+            <img
+              src="./assets/images/attention_academic.webp"
+              alt="Audio-to-video cross-attention heatmaps comparing models without and with DINO-v3 conditioning."
+              width="3056"
+              height="621"
+              loading="lazy"
+              data-zoomable
+            >
+            <figcaption>
+              <strong>Implicit mouth localization via DINO-v3.</strong> Audio-to-video cross-attention maps without (left) versus with (right) DINO-v3 features show tighter spatial concentration around the active mouth region across poses and occlusions.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Expandable architectural details (native HTML <details>, zero JS required) -->
+        <details class="tech-drawer">
+          <summary>
+            <span>Auxiliary Architecture &amp; Training-Loss Diagnostics</span>
+            <span class="drawer-badge">3 Figures</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="drawer-grid">
+              <figure class="figure-frame">
+                <img src="./assets/images/audio_encoding.webp" alt="Multi-layer wav2vec 2.0 audio aggregation and causal convolutional projection." width="2827" height="994" loading="lazy" data-zoomable>
+                <figcaption><strong>Audio feature projection.</strong> 16&thinsp;kHz multi-layer wav2vec 2.0 aggregation, temporal alignment, and causal projection to latent audio tokens.</figcaption>
+              </figure>
+              <figure class="figure-frame">
+                <img src="./assets/images/attn_comp.webp" alt="Comparison of full, local, and five-position windowed audio-video cross-attention." width="2050" height="677" loading="lazy" data-zoomable>
+                <figcaption><strong>Windowed audio-video attention.</strong> Five-position latent-time window ([<em>f</em>&minus;2, <em>f</em>+2]) capturing ~0.8&thinsp;s of surrounding speech context.</figcaption>
+              </figure>
+              <figure class="figure-frame">
+                <img src="./assets/images/train_loss_curve.webp" alt="Training loss curves with and without DINO-v3 conditioning on a 1.3B variant." width="2178" height="1297" loading="lazy" data-zoomable>
+                <figcaption><strong>1.3B optimization diagnostic.</strong> Training-loss comparison with and without DINO-v3 under identical initialization, data, and training setup.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section class="section section-tinted" id="results">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>Quantitative Evaluation</h2>
+          <p class="section-lead">
+            Cross-video speech replacement on 1,000 HDTF and 1,000 VoxCeleb2 test videos paired with shuffled audio (strictly disjoint from training identities and videos). Bold indicates the best directional score within each benchmark.
+          </p>
+        </div>
+
+        <!-- Table 1: Main Benchmark -->
+        <div class="table-card">
+          <div class="table-card-head">
+            <div>
+              <h3>Table 1 &mdash; Cross-Video Benchmark Comparison</h3>
+              <p class="table-sub">HIQA: HyperIQA. LMD-R is a source-motion diagnostic without a monotonic preferred direction.</p>
+            </div>
+            <div class="segmented segmented-light" role="tablist" aria-label="Dataset view">
+              <button class="seg-btn is-active" role="tab" aria-selected="true" data-dataset-view="hdtf">HDTF</button>
+              <button class="seg-btn" role="tab" aria-selected="false" data-dataset-view="vox">VoxCeleb2</button>
+              <button class="seg-btn" role="tab" aria-selected="false" data-dataset-view="both">Side-by-Side</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table" id="quant-table" data-view="hdtf">
+              <thead>
+                <tr class="group-row">
+                  <th rowspan="2" class="sticky-col">Method</th>
+                  <th colspan="8" class="col-hdtf group-head">HDTF (1,000 test clips)</th>
+                  <th colspan="8" class="col-vox group-head">VoxCeleb2 (1,000 test clips)</th>
+                </tr>
+                <tr>
+                  <th class="col-hdtf">FID&darr;</th>
+                  <th class="col-hdtf">FVD&darr;</th>
+                  <th class="col-hdtf">HIQA&uarr;</th>
+                  <th class="col-hdtf">CSIM&uarr;</th>
+                  <th class="col-hdtf">Sync-C&uarr;</th>
+                  <th class="col-hdtf">Sync-D&darr;</th>
+                  <th class="col-hdtf">LMD-C&darr;</th>
+                  <th class="col-hdtf">LMD-R</th>
+                  <th class="col-vox">FID&darr;</th>
+                  <th class="col-vox">FVD&darr;</th>
+                  <th class="col-vox">HIQA&uarr;</th>
+                  <th class="col-vox">CSIM&uarr;</th>
+                  <th class="col-vox">Sync-C&uarr;</th>
+                  <th class="col-vox">Sync-D&darr;</th>
+                  <th class="col-vox">LMD-C&darr;</th>
+                  <th class="col-vox">LMD-R</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="sticky-col">Wav2Lip</td>
+                  <td class="col-hdtf">9.28</td><td class="col-hdtf">100.11</td><td class="col-hdtf">39.70</td><td class="col-hdtf">0.79</td><td class="col-hdtf">7.15</td><td class="col-hdtf">8.04</td><td class="col-hdtf">4.51</td><td class="col-hdtf muted">2.55</td>
+                  <td class="col-vox">4.29</td><td class="col-vox">71.49</td><td class="col-vox">31.84</td><td class="col-vox">0.79</td><td class="col-vox">7.28</td><td class="col-vox">8.05</td><td class="col-vox">4.46</td><td class="col-vox muted">2.60</td>
+                </tr>
+                <tr>
+                  <td class="sticky-col">VideoReTalking</td>
+                  <td class="col-hdtf">9.03</td><td class="col-hdtf">92.94</td><td class="col-hdtf">43.90</td><td class="col-hdtf">0.82</td><td class="col-hdtf">7.28</td><td class="col-hdtf">7.39</td><td class="col-hdtf">4.40</td><td class="col-hdtf muted">2.79</td>
+                  <td class="col-vox">4.19</td><td class="col-vox">61.62</td><td class="col-vox">31.96</td><td class="col-vox">0.76</td><td class="col-vox">6.86</td><td class="col-vox">8.68</td><td class="col-vox">4.56</td><td class="col-vox muted">2.92</td>
+                </tr>
+                <tr>
+                  <td class="sticky-col">Diff2Lip</td>
+                  <td class="col-hdtf">6.58</td><td class="col-hdtf">95.20</td><td class="col-hdtf">34.10</td><td class="col-hdtf">0.71</td><td class="col-hdtf">5.80</td><td class="col-hdtf">10.80</td><td class="col-hdtf">5.05</td><td class="col-hdtf muted">2.25</td>
+                  <td class="col-vox">4.30</td><td class="col-vox">71.00</td><td class="col-vox">30.20</td><td class="col-vox">0.77</td><td class="col-vox">6.50</td><td class="col-vox">8.37</td><td class="col-vox">4.70</td><td class="col-vox muted">2.80</td>
+                </tr>
+                <tr>
+                  <td class="sticky-col">MuseTalk</td>
+                  <td class="col-hdtf">6.82</td><td class="col-hdtf">95.71</td><td class="col-hdtf">50.85</td><td class="col-hdtf">0.79</td><td class="col-hdtf">6.70</td><td class="col-hdtf">8.24</td><td class="col-hdtf">4.42</td><td class="col-hdtf muted">2.38</td>
+                  <td class="col-vox">3.35</td><td class="col-vox">65.42</td><td class="col-vox">31.48</td><td class="col-vox">0.81</td><td class="col-vox">6.54</td><td class="col-vox">8.54</td><td class="col-vox">4.36</td><td class="col-vox muted">2.34</td>
+                </tr>
+                <tr>
+                  <td class="sticky-col">IP_LAP</td>
+                  <td class="col-hdtf">8.30</td><td class="col-hdtf">93.28</td><td class="col-hdtf">41.25</td><td class="col-hdtf">0.76</td><td class="col-hdtf">5.92</td><td class="col-hdtf">10.12</td><td class="col-hdtf">4.48</td><td class="col-hdtf muted">1.92</td>
+                  <td class="col-vox">3.91</td><td class="col-vox">62.08</td><td class="col-vox">31.85</td><td class="col-vox">0.77</td><td class="col-vox">3.75</td><td class="col-vox">10.04</td><td class="col-vox">4.29</td><td class="col-vox muted">2.52</td>
+                </tr>
+                <tr>
+                  <td class="sticky-col">TalkLip</td>
+                  <td class="col-hdtf">7.03</td><td class="col-hdtf">89.27</td><td class="col-hdtf">38.05</td><td class="col-hdtf">0.81</td><td class="col-hdtf">5.82</td><td class="col-hdtf">12.86</td><td class="col-hdtf">4.79</td><td class="col-hdtf muted">2.88</td>
+                  <td class="col-vox">3.43</td><td class="col-vox">56.57</td><td class="col-vox">32.67</td><td class="col-vox">0.83</td><td class="col-vox">6.10</td><td class="col-vox">8.23</td><td class="col-vox">4.57</td><td class="col-vox muted">2.78</td>
+                </tr>
+                <tr>
+                  <td class="sticky-col">LatentSync</td>
+                  <td class="col-hdtf">6.73</td><td class="col-hdtf">94.62</td><td class="col-hdtf">47.55</td><td class="col-hdtf">0.84</td><td class="col-hdtf">7.05</td><td class="col-hdtf">7.81</td><td class="col-hdtf">4.50</td><td class="col-hdtf muted">1.51</td>
+                  <td class="col-vox">3.31</td><td class="col-vox">63.93</td><td class="col-vox">32.23</td><td class="col-vox">0.83</td><td class="col-vox">6.41</td><td class="col-vox">8.12</td><td class="col-vox">4.45</td><td class="col-vox muted">1.71</td>
+                </tr>
+                <tr class="row-ours">
+                  <td class="sticky-col"><strong>NexusSync (Ours)</strong></td>
+                  <td class="col-hdtf best">6.21</td><td class="col-hdtf best">70.19</td><td class="col-hdtf best">56.04</td><td class="col-hdtf best">0.87</td><td class="col-hdtf best">7.78</td><td class="col-hdtf best">7.32</td><td class="col-hdtf best">4.02</td><td class="col-hdtf muted">3.29</td>
+                  <td class="col-vox best">2.53</td><td class="col-vox best">29.91</td><td class="col-vox best">35.83</td><td class="col-vox best">0.84</td><td class="col-vox best">7.82</td><td class="col-vox best">7.51</td><td class="col-vox best">3.88</td><td class="col-vox muted">2.88</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2: Ablations -->
+        <div class="table-card">
+          <div class="table-card-head">
+            <div>
+              <h3>Table 2 &mdash; Component Ablations on VoxCeleb2</h3>
+              <p class="table-sub">Shared backbone, training data, step budget, and test split across all variants. Highlights show the visual-reconstruction vs. audio-control trade-off.</p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr class="group-row">
+                  <th rowspan="2" class="sticky-col">Configuration</th>
+                  <th colspan="4" class="group-head">Visual Quality</th>
+                  <th colspan="4" class="group-head">Lip Sync Quality</th>
+                </tr>
+                <tr>
+                  <th>FID&darr;</th>
+                  <th>FVD&darr;</th>
+                  <th>HyperIQA&uarr;</th>
+                  <th>CSIM&uarr;</th>
+                  <th>Sync-C&uarr;</th>
+                  <th>Sync-D&darr;</th>
+                  <th>LMD-C&darr;</th>
+                  <th>LMD-R<sup>&dagger;</sup></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="subhead-row"><td colspan="9">(A) Impact of Trainable Components</td></tr>
+                <tr>
+                  <td class="sticky-col">Cross Attention Only</td>
+                  <td>3.45</td><td>48.72</td><td>32.15</td><td>0.81</td><td>7.12</td><td>8.39</td><td>4.47</td><td class="muted">2.52</td>
+                </tr>
+                <tr class="row-ours">
+                  <td class="sticky-col"><strong>Cross Attention + ControlNet (Default)</strong></td>
+                  <td>2.53</td><td>29.91</td><td>35.83</td><td>0.84</td><td class="best">7.82</td><td class="best">7.51</td><td class="best">3.88</td><td class="muted">2.88</td>
+                </tr>
+                <tr>
+                  <td class="sticky-col">Full Fine-tuning</td>
+                  <td class="best">2.08</td><td class="best">24.65</td><td class="best">36.42</td><td class="best">0.85</td><td>6.78</td><td>8.92</td><td>4.76</td><td class="muted">2.14</td>
+                </tr>
+
+                <tr class="subhead-row"><td colspan="9">(B) Impact of DINO-v3 Conditioning</td></tr>
+                <tr>
+                  <td class="sticky-col">w/o DINO</td>
+                  <td>3.12</td><td>38.54</td><td>33.97</td><td>0.82</td><td>7.54</td><td>7.86</td><td>4.15</td><td class="muted">2.69</td>
+                </tr>
+                <tr class="row-ours">
+                  <td class="sticky-col"><strong>w/ DINO (Default)</strong></td>
+                  <td class="best">2.53</td><td class="best">29.91</td><td class="best">35.83</td><td class="best">0.84</td><td class="best">7.82</td><td class="best">7.51</td><td class="best">3.88</td><td class="muted">2.88</td>
+                </tr>
+
+                <tr class="subhead-row"><td colspan="9">(C) Impact of Reference Frame Selection</td></tr>
+                <tr>
+                  <td class="sticky-col">Random frames (1 per 20)</td>
+                  <td class="best">2.41</td><td class="best">27.83</td><td class="best">36.18</td><td class="best">0.85</td><td>7.61</td><td>7.68</td><td>4.03</td><td class="muted">2.75</td>
+                </tr>
+                <tr class="row-ours">
+                  <td class="sticky-col"><strong>First + Last frames (Default)</strong></td>
+                  <td>2.53</td><td>29.91</td><td>35.83</td><td>0.84</td><td class="best">7.82</td><td class="best">7.51</td><td class="best">3.88</td><td class="muted">2.88</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Limitations -->
+        <div class="limitations-box">
+          <h3>Scope &amp; Limitations</h3>
+          <p>
+            NexusSync is designed for offline dubbing and post-production rather than real-time streaming (18B total parameters, 40 UniPC inference steps). Synthetic companion pairs can introduce subtle identity or texture discrepancies, and stratified robustness under extreme occlusions, poses, lighting shifts, as well as controlled audiovisual user studies remain important directions for future work.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section class="section" id="bibtex">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>Citation</h2>
+        </div>
+        <div class="bibtex-card">
+          <div class="bibtex-bar">
+            <span>BibTeX</span>
+            <button class="copy-btn" id="copy-bibtex" type="button">Copy BibTeX</button>
+          </div>
+          <pre id="bibtex-code"><code>@article{ruan2026nexussync,
+  title   = {NexusSync: High-Quality Mask-Free Lip Synchronization in the Wild},
+  author  = {Ruan, Penghui and Tompkins, Daniel and Iyer, Ganesh Subramanian and Li, Yuelong and Schiffers, Florian and Liu, Zhu and Hadap, Sunil and Bhat, Vimal},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://pr-ryan.github.io/nexussync/}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>NexusSync Project Page &middot; Static relative-path build ready for GitHub Pages.</p>
+      <p class="footer-right">Figures and video comparisons derived from the NexusSync manuscript and 27K-step evaluation archive.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox dialog for inspecting high-res paper figures -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-resolution figure viewer" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close viewer">&times;</button>
+    <img id="lightbox-img" alt="">
+    <p class="lightbox-cap" id="lightbox-cap"></p>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
